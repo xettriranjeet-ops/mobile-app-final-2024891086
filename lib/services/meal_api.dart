@@ -14,7 +14,7 @@ class MealApi {
   Future<Map<String, dynamic>> _get(String path) async {
     final response = await http
         .get(Uri.parse('$baseUrl/$path'))
-        .timeout(const Duration(seconds: 10));
+        .timeout(const Duration(seconds: 30)); // first load can be slow
     if (response.statusCode != 200) {
       throw Exception('Request failed: ${response.statusCode}');
     }
