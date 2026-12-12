@@ -10,7 +10,14 @@ import 'meal_list_screen.dart';
 
 // Home tab: all meal categories in a grid.
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  final bool isDark;
+  final VoidCallback onToggleTheme; // defined in main.dart
+
+  const HomeScreen({
+    super.key,
+    required this.isDark,
+    required this.onToggleTheme,
+  });
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -54,6 +61,11 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text(appName),
         actions: [
+          IconButton(
+            tooltip: 'Dark mode',
+            icon: Icon(widget.isDark ? Icons.light_mode : Icons.dark_mode),
+            onPressed: widget.onToggleTheme,
+          ),
           IconButton(
             tooltip: 'About',
             icon: const Icon(Icons.info_outline),

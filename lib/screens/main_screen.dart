@@ -6,7 +6,14 @@ import 'search_screen.dart';
 
 // Holds the bottom navigation bar and the three tabs.
 class MainScreen extends StatefulWidget {
-  const MainScreen({super.key});
+  final bool isDark;
+  final VoidCallback onToggleTheme;
+
+  const MainScreen({
+    super.key,
+    required this.isDark,
+    required this.onToggleTheme,
+  });
 
   @override
   State<MainScreen> createState() => _MainScreenState();
@@ -23,7 +30,10 @@ class _MainScreenState extends State<MainScreen> {
       body: IndexedStack(
         index: _tab,
         children: [
-          const HomeScreen(),
+          HomeScreen(
+            isDark: widget.isDark,
+            onToggleTheme: widget.onToggleTheme,
+          ),
           const SearchScreen(),
           // Built only while selected, so it reloads the saved meals
           // every time the Favorites tab is opened.
