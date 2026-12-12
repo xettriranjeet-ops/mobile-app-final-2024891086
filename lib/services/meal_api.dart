@@ -44,6 +44,12 @@ class MealApi {
     return meals.first;
   }
 
+  // Meals whose name contains the text. Empty list if there are none.
+  Future<List<Meal>> searchMeals(String name) async {
+    final data = await _get('search.php?s=${Uri.encodeQueryComponent(name)}');
+    return _toMeals(data);
+  }
+
   // Turns {"meals": [...]} into Meal objects.
   // The API sends {"meals": null} when there is nothing, so use an empty list.
   List<Meal> _toMeals(Map<String, dynamic> data) {
