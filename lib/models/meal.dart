@@ -40,4 +40,10 @@ class Meal {
       ingredients: ingredients,
     );
   }
+
+  // The reverse of fromJson, used to save a favorite. Only the three
+  // fields shown in the Favorites list are saved.
+  Map<String, dynamic> toJson() {
+    return {'idMeal': id, 'strMeal': name, 'strMealThumb': imageUrl};
+  }
 }

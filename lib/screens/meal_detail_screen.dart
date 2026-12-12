@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/meal.dart';
+import '../services/favorites_storage.dart';
 import '../services/meal_api.dart';
 import '../widgets/error_view.dart';
 import '../widgets/network_photo.dart';
@@ -18,11 +19,29 @@ class MealDetailScreen extends StatefulWidget {
 class _MealDetailScreenState extends State<MealDetailScreen> {
   Meal? _details; // null until the full recipe has arrived
   bool _hasError = false;
+  bool _isFavorite = false; // decides which heart icon to show
 
   @override
   void initState() {
     super.initState();
     _loadDetails();
+    _loadFavorite();
+  }
+
+  Future<void> _loadFavorite() async {
+    final isFavorite = await FavoritesStorage().isFavorite(widget.meal.id);
+    if (!mounted) return;
+    setState(() {
+      _isFavorite = isFavorite;
+    });
+  }
+
+  Future<void> _toggleFavorite() async {
+    final isFavorite = await FavoritesStorage().toggle(widget.meal);
+    if (!mounted) return;
+    setState(() {
+      _isFavorite = isFavorite;
+    });
   }
 
   Future<void> _loadDetails() async {
@@ -46,7 +65,16 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(widget.meal.name)),
+      appBar: AppBar(
+        title: Text(widget.meal.name),
+        actions: [
+          IconButton(
+            tooltip: 'Favorite',
+            icon: Icon(_isFavorite ? Icons.favorite : Icons.favorite_border),
+            onPressed: _toggleFavorite,
+          ),
+        ],
+      ),
       body: _buildBody(),
     );
   }
