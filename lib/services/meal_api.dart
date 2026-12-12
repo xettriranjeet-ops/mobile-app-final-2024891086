@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../models/category.dart';
+import '../models/meal.dart';
 
 // Every call to TheMealDB is made here, never inside a widget.
 class MealApi {
@@ -24,5 +25,19 @@ class MealApi {
     final data = await _get('categories.php');
     final List list = data['categories'] ?? [];
     return list.map((json) => Category.fromJson(json)).toList();
+  }
+
+  Future<List<Meal>> fetchMealsByCategory(String category) async {
+    final data = await _get(
+      'filter.php?c=${Uri.encodeQueryComponent(category)}',
+    );
+    return _toMeals(data);
+  }
+
+  // Turns {"meals": [...]} into Meal objects.
+  // The API sends {"meals": null} when there is nothing, so use an empty list.
+  List<Meal> _toMeals(Map<String, dynamic> data) {
+    final List list = data['meals'] ?? [];
+    return list.map((json) => Meal.fromJson(json)).toList();
   }
 }
