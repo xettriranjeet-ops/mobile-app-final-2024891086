@@ -88,25 +88,28 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
       return const Center(child: CircularProgressIndicator());
     }
     final textTheme = Theme.of(context).textTheme;
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        NetworkPhoto(url: meal.imageUrl, height: 250),
-        const SizedBox(height: 16),
-        Text(meal.name, style: textTheme.headlineSmall),
-        const SizedBox(height: 4),
-        Text('Category: ${meal.category}'),
-        Text('Area: ${meal.area}'),
-        const SizedBox(height: 16),
-        Text('Ingredients', style: textTheme.titleLarge),
-        const SizedBox(height: 8),
-        // "..." spreads the list of widgets into "children".
-        ...meal.ingredients.map((ingredient) => Text('• $ingredient')),
-        const SizedBox(height: 16),
-        Text('Instructions', style: textTheme.titleLarge),
-        const SizedBox(height: 8),
-        Text(meal.instructions),
-      ],
+    // SafeArea keeps the text clear of the system navigation buttons.
+    return SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          NetworkPhoto(url: meal.imageUrl, height: 250),
+          const SizedBox(height: 16),
+          Text(meal.name, style: textTheme.headlineSmall),
+          const SizedBox(height: 4),
+          Text('Category: ${meal.category}'),
+          Text('Area: ${meal.area}'),
+          const SizedBox(height: 16),
+          Text('Ingredients', style: textTheme.titleLarge),
+          const SizedBox(height: 8),
+          // "..." spreads the list of widgets into "children".
+          ...meal.ingredients.map((ingredient) => Text('• $ingredient')),
+          const SizedBox(height: 16),
+          Text('Instructions', style: textTheme.titleLarge),
+          const SizedBox(height: 8),
+          Text(meal.instructions),
+        ],
+      ),
     );
   }
 }
