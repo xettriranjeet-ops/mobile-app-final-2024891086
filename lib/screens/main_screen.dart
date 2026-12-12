@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'favorites_screen.dart';
 import 'home_screen.dart';
 import 'search_screen.dart';
 
@@ -21,10 +22,12 @@ class _MainScreenState extends State<MainScreen> {
       // so a tab does not reload when you come back to it.
       body: IndexedStack(
         index: _tab,
-        children: const [
-          HomeScreen(),
-          SearchScreen(),
-          Center(child: Text('Favorites')),
+        children: [
+          const HomeScreen(),
+          const SearchScreen(),
+          // Built only while selected, so it reloads the saved meals
+          // every time the Favorites tab is opened.
+          _tab == 2 ? const FavoritesScreen() : const SizedBox(),
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(
