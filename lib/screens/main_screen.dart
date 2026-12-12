@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'home_screen.dart';
+
 // Holds the bottom navigation bar and the three tabs.
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -19,7 +21,7 @@ class _MainScreenState extends State<MainScreen> {
       body: IndexedStack(
         index: _tab,
         children: const [
-          Center(child: Text('Home')),
+          HomeScreen(),
           Center(child: Text('Search')),
           Center(child: Text('Favorites')),
         ],
