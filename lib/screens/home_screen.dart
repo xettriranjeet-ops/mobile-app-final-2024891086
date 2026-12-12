@@ -5,6 +5,7 @@ import '../models/category.dart';
 import '../services/meal_api.dart';
 import '../widgets/error_view.dart';
 import '../widgets/network_photo.dart';
+import 'about_screen.dart';
 import 'meal_list_screen.dart';
 
 // Home tab: all meal categories in a grid.
@@ -50,7 +51,21 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text(appName)),
+      appBar: AppBar(
+        title: const Text(appName),
+        actions: [
+          IconButton(
+            tooltip: 'About',
+            icon: const Icon(Icons.info_outline),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const AboutScreen()),
+              );
+            },
+          ),
+        ],
+      ),
       body: _buildBody(),
     );
   }
