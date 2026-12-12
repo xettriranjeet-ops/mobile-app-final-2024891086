@@ -4,6 +4,7 @@ import '../models/meal.dart';
 import '../services/meal_api.dart';
 import '../widgets/error_view.dart';
 import '../widgets/meal_card.dart';
+import 'meal_detail_screen.dart';
 
 // The meals of one category.
 class MealListScreen extends StatefulWidget {
@@ -67,7 +68,17 @@ class _MealListScreenState extends State<MealListScreen> {
       itemCount: _meals.length,
       itemBuilder: (context, index) {
         final meal = _meals[index];
-        return MealCard(meal: meal, onTap: () {});
+        return MealCard(
+          meal: meal,
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => MealDetailScreen(meal: meal),
+              ),
+            );
+          },
+        );
       },
     );
   }

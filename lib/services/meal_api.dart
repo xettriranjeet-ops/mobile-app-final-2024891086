@@ -34,6 +34,16 @@ class MealApi {
     return _toMeals(data);
   }
 
+  // Full details of one meal.
+  Future<Meal> fetchMeal(String id) async {
+    final data = await _get('lookup.php?i=${Uri.encodeQueryComponent(id)}');
+    final meals = _toMeals(data);
+    if (meals.isEmpty) {
+      throw Exception('Meal not found');
+    }
+    return meals.first;
+  }
+
   // Turns {"meals": [...]} into Meal objects.
   // The API sends {"meals": null} when there is nothing, so use an empty list.
   List<Meal> _toMeals(Map<String, dynamic> data) {
