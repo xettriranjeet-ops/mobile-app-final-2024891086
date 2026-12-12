@@ -16,8 +16,8 @@ searches meals by name, shows full recipes and saves favorites on the device.
 2. In a terminal:
 
 ```sh
-git clone https://github.com/xettriranjeet-ops/mobile-app-final--2024891086-.git
-cd mobile-app-final--2024891086-
+git clone https://github.com/xettriranjeet-ops/mobile-app-final-2024891086.git
+cd mobile-app-final-2024891086
 flutter pub get
 flutter run
 ```
