@@ -93,7 +93,8 @@ class _HomeScreenState extends State<HomeScreen> {
     return GridView.builder(
       padding: const EdgeInsets.all(8),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2, // two columns
+        crossAxisCount: 4, // four columns
+        childAspectRatio: 0.8, // a little taller than wide, room for the name
       ),
       itemCount: _categories.length,
       itemBuilder: (context, index) {
@@ -110,14 +111,18 @@ class _HomeScreenState extends State<HomeScreen> {
               );
             },
             child: Padding(
-              padding: const EdgeInsets.all(8),
+              padding: const EdgeInsets.all(4),
               child: Column(
                 children: [
                   Expanded(child: NetworkPhoto(url: category.imageUrl)),
-                  const SizedBox(height: 8),
-                  Text(
-                    category.name,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  const SizedBox(height: 4),
+                  // Shrinks a long name to fit the narrow cell.
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      category.name,
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
                   ),
                 ],
               ),
